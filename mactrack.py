@@ -168,6 +168,16 @@ def cmd_hogs(args):
 
 
 # ---------------------------------------------------------------------------
+# The `report` command: everything in one go (this is the default)
+# ---------------------------------------------------------------------------
+
+def cmd_report(args):
+    cmd_status(args)
+    print()
+    cmd_hogs(args)
+
+
+# ---------------------------------------------------------------------------
 # The banner: a logo whose bar is a live memory gauge
 # ---------------------------------------------------------------------------
 
@@ -230,10 +240,15 @@ def build_parser():
         description="See where your Mac's memory and disk space are going.",
     )
     parser.add_argument("--no-banner", action="store_true", help="hide the logo")
-    subcommands = parser.add_subparsers(dest="command", required=True)
+    subcommands = parser.add_subparsers(dest="command")
+    parser.set_defaults(func=cmd_report, top=10)  # used when no command is typed
 
     status = subcommands.add_parser("status", help="memory pressure and swap")
     status.set_defaults(func=cmd_status)
+
+    report = subcommands.add_parser("report", help="status and hogs together (default)")
+    report.add_argument("--top", type=int, default=10, help="how many apps to show")
+    report.set_defaults(func=cmd_report)
 
     hogs = subcommands.add_parser("hogs", help="top memory users, grouped by app")
     hogs.add_argument("--top", type=int, default=10, help="how many apps to show")

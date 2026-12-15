@@ -1,7 +1,6 @@
 # MacTrack
 
-A small, honest command-line tool that helps low-memory Macs (think 8 GB MacBook Air)
-see where their RAM and disk space are going.
+A small, honest command-line tool that helps low-memory Macs see where their RAM and disk space are going.
 
 No dependencies. Pure Python standard library. Read-only by default.
 
@@ -12,13 +11,16 @@ slow things down. What actually helps on a small Mac is knowing which apps are u
 memory and which files are wasting space. MacTrack shows you both and leaves the
 decisions to you.
 
+**Status:** early v0.1. `status` and `hogs` work; `scan` is next.
+
 ## Commands
 
 | Command | What it does | Status |
 |---|---|---|
-| `mactrack status` | Memory pressure, swap, and compressed memory in plain English | planned |
-| `mactrack hogs` | Top memory users, grouped by app (Chrome = one line, not 20) | planned |
-| `mactrack scan` | Finds broken files and wasted disk space (read-only) | planned |
+| `mactrack` | Runs `status` and `hogs` together (the full report) | done |
+| `mactrack status` | Memory pressure, swap, and compressed memory in plain English | done |
+| `mactrack hogs` | Top memory users, grouped by app (Chrome = one line, not 20) | done |
+| `mactrack scan` | Finds broken files and wasted disk space (read-only) | next |
 | `mactrack trim` | Asks whether to quit heavy apps, one at a time | roadmap |
 | `mactrack startup` | Lists login items and launch agents | roadmap |
 
@@ -42,10 +44,25 @@ It never deletes anything.
 ## Usage
 
 ```
+python3 mactrack.py            # full report: status + hogs
 python3 mactrack.py status
-python3 mactrack.py hogs
-python3 mactrack.py scan ~/Downloads
+python3 mactrack.py hogs --top 5
+python3 mactrack.py --no-banner status
 ```
+
+The logo at the top is a live memory gauge: green under 60% memory in use, yellow
+60 to 85%, red above that. It is hidden when output is piped, and colors turn off
+if the `NO_COLOR` environment variable is set.
+
+To run it as just `mactrack` from anywhere, add an alias (adjust the path to where
+you cloned it):
+
+```
+echo 'alias mactrack="python3 ~/code/mactrack/mactrack.py"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+`scan` is not built yet. Planned usage: `python3 mactrack.py scan ~/Downloads`.
 
 ## Requirements
 
